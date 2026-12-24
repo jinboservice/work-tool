@@ -335,7 +335,7 @@
                 <option value="喬登健康管理中心">喬登健康管理中心</option>
                 <option value="荷拉瑪 土地公智慧詩籤">荷拉瑪 土地公智慧詩籤</option>
                 <option value="樂羽國際法律事務所">樂羽國際法律事務所</option>
-                
+                <option value="禾光生活">禾光生活</option>
               </select>
               <span class="hash-symbol">＃</span>
               <input type="text" class="publish-code" placeholder="篇數編號（如: 8-12）">
@@ -368,6 +368,7 @@
                 <option value="喬登健康管理中心">喬登健康管理中心</option>
                 <option value="荷拉瑪 土地公智慧詩籤">荷拉瑪 土地公智慧詩籤</option>
                 <option value="樂羽國際法律事務所">樂羽國際法律事務所</option>
+                <option value="禾光生活">禾光生活</option>
               </select>
               <span class="hash-symbol">＃</span>
               <input type="text" class="quote-code" placeholder="篇數編號（如: 8-5）">
@@ -400,6 +401,7 @@
                 <option value="喬登健康管理中心">喬登健康管理中心</option>
                 <option value="荷拉瑪 土地公智慧詩籤">荷拉瑪 土地公智慧詩籤</option>
                 <option value="樂羽國際法律事務所">樂羽國際法律事務所</option>
+                <option value="禾光生活">禾光生活</option>
               </select>
               <span class="hash-symbol">＃</span>
               <input type="text" class="select-acc-code" placeholder="篇數編號（如: 8-2）">
@@ -470,12 +472,22 @@
         </div>
       </div>
 
-      <!-- 妍蒔海巡 (單選勾選) -->
-      <div class="item-row checkbox-only">
-        <label class="checkbox-label">
-          <input type="checkbox" id="patrol_check">
-          妍蒔海巡
-        </label>
+      <!-- 海巡 (下拉選單，支援動態新增) -->
+      <div class="item-row">
+        <div class="item-title-wrap"><span class="item-title">海巡</span></div>
+        <div class="dynamic-col">
+          <div id="patrol-container" class="dynamic-col">
+            <div class="entry-row">
+              <select class="patrol-brand">
+                <option value="">-- 選擇廠牌 --</option>
+                <option value="妍蒔">妍蒔</option>
+                <option value="內博戶">內博戶</option>
+              </select>
+              <button type="button" class="btn-del" onclick="removeEntry(this)" title="刪除">✕</button>
+            </div>
+          </div>
+          <button type="button" class="btn-add" onclick="addPatrolRow()">＋ 新增一項海巡</button>
+        </div>
       </div>
 
       <!-- 其他自訂欄位 -->
@@ -514,19 +526,26 @@
   const BRAND_OPTIONS = `
     <option value="">-- 選擇廠牌 --</option>
     <option value="瑞醫">瑞醫</option>
-                <option value="璞沃">璞沃</option>
-                <option value="康軒牙醫">康軒牙醫</option>
-                <option value="澎湖伯">澎湖伯</option>
-                <option value="莫凡彼沙發">莫凡彼沙發</option>
-                <option value="金品茶樓">金品茶樓</option>
-                <option value="金品茗茶">金品茗茶</option>
-                <option value="智仁牙醫">智仁牙醫</option>
-                <option value="聚食釜">聚食釜</option>
-                <option value="杏宜牙醫">杏宜牙醫</option>
-                <option value="內博戶">內博戶</option>
-                <option value="喬登健康管理中心">喬登健康管理中心</option>
-                <option value="荷拉瑪 土地公智慧詩籤">荷拉瑪 土地公智慧詩籤</option>
-                <option value="樂羽國際法律事務所">樂羽國際法律事務所</option>
+    <option value="璞沃">璞沃</option>
+    <option value="康軒牙醫">康軒牙醫</option>
+    <option value="澎湖伯">澎湖伯</option>
+    <option value="莫凡彼沙發">莫凡彼沙發</option>
+    <option value="金品茶樓">金品茶樓</option>
+    <option value="金品茗茶">金品茗茶</option>
+    <option value="智仁牙醫">智仁牙醫</option>
+    <option value="聚食釜">聚食釜</option>
+    <option value="杏宜牙醫">杏宜牙醫</option>
+    <option value="內博戶">內博戶</option>
+    <option value="喬登健康管理中心">喬登健康管理中心</option>
+    <option value="荷拉瑪 土地公智慧詩籤">荷拉瑪 土地公智慧詩籤</option>
+    <option value="樂羽國際法律事務所">樂羽國際法律事務所</option>
+    <option value="禾光生活">禾光生活</option>
+  `;
+
+  const PATROL_OPTIONS = `
+    <option value="">-- 選擇廠牌 --</option>
+    <option value="妍蒔">妍蒔</option>
+    <option value="內博戶">內博戶</option>
   `;
 
   function addPublishRow() {
@@ -563,6 +582,17 @@
       <select class="select-acc-brand">${BRAND_OPTIONS}</select>
       <span class="hash-symbol">＃</span>
       <input type="text" class="select-acc-code" placeholder="篇數編號（如: 8-2）">
+      <button type="button" class="btn-del" onclick="removeEntry(this)" title="刪除">✕</button>
+    `;
+    container.appendChild(div);
+  }
+
+  function addPatrolRow() {
+    const container = document.getElementById('patrol-container');
+    const div = document.createElement('div');
+    div.className = 'entry-row';
+    div.innerHTML = `
+      <select class="patrol-brand">${PATROL_OPTIONS}</select>
       <button type="button" class="btn-del" onclick="removeEntry(this)" title="刪除">✕</button>
     `;
     container.appendChild(div);
@@ -643,15 +673,14 @@
       document.getElementById('persona_ads').value);
     if (persona) records.push(persona);
 
-    // 7. 妍蒔海巡
-    if (document.getElementById('patrol_check').checked) {
-      records.push("妍蒔海巡");
-    }
-
-       // 7. 內博戶海巡
-    if (document.getElementById('patrol_check').checked) {
-      records.push("內博戶海巡");
-    }
+    // 7. 海巡 (多筆遍歷)
+    const patrolRows = document.querySelectorAll('#patrol-container .patrol-brand');
+    patrolRows.forEach(select => {
+      const brand = select.value;
+      if (brand) {
+        records.push(`${brand}海巡`);
+      }
+    });
 
     // 8. 開文發布 (多筆遍歷)
     const pubRows = document.querySelectorAll('#publish-container .entry-row');
@@ -723,7 +752,6 @@
   function clearForm() {
     document.querySelectorAll('input[type="text"]').forEach(input => input.value = '');
     document.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
-    document.getElementById('patrol_check').checked = false;
     document.getElementById('resultBox').value = '';
     showToast('已清空表單');
   }
